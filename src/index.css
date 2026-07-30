@@ -1,0 +1,73 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    @apply box-border;
+  }
+  body {
+    @apply bg-bg text-text font-sans m-0 text-[14px] antialiased;
+    background-image:
+      radial-gradient(circle at 0% 0%, rgba(124, 155, 255, 0.2), transparent 38%),
+      radial-gradient(circle at 100% 0%, rgba(167, 139, 250, 0.16), transparent 42%),
+      linear-gradient(180deg, #080a10 0%, #0b0d12 100%);
+    background-attachment: fixed;
+  }
+  ::selection {
+    @apply bg-accent/30;
+  }
+  a {
+    @apply text-inherit;
+  }
+  ::-webkit-scrollbar {
+    @apply w-2 h-2;
+  }
+  ::-webkit-scrollbar-thumb {
+    @apply bg-border rounded-full;
+  }
+}
+
+@layer components {
+  .btn {
+    @apply inline-flex items-center justify-center gap-1.5 bg-gradient-to-r from-accent to-accentAlt text-bg text-sm font-semibold py-2.5 px-4 rounded-lg cursor-pointer border-none shadow-lg shadow-accent/20
+      transition-all duration-150 hover:brightness-110 hover:-translate-y-0.5 active:scale-[0.98]
+      disabled:opacity-40 disabled:cursor-not-allowed disabled:active:scale-100;
+  }
+  .btn-outline {
+    @apply inline-flex items-center justify-center gap-1.5 bg-panel/55 text-text/90 text-sm font-medium border border-border py-2 px-3.5 rounded-lg cursor-pointer no-underline
+      transition-all duration-150 hover:border-accent/60 hover:text-accent hover:bg-accent/5;
+  }
+  .btn-danger {
+    @apply bg-danger/90 text-bg hover:brightness-110;
+  }
+  .input {
+    @apply bg-panelAlt/75 border border-border text-text text-sm py-2.5 px-3.5 rounded-lg font-sans w-full
+      transition-shadow duration-150 outline-none placeholder:text-muted/70
+      focus:border-accent/60 focus:ring-2 focus:ring-accent/25 focus:bg-panelAlt;
+  }
+  .card {
+    @apply bg-panel/90 border border-border rounded-xl shadow-lg shadow-black/20;
+  }
+  .glass {
+    @apply bg-panel/70 border border-border backdrop-blur-sm;
+  }
+  .section-title {
+    @apply text-2xl sm:text-3xl font-bold tracking-tight;
+  }
+  .section-subtitle {
+    @apply text-muted text-sm sm:text-base mt-2;
+  }
+  .tag-chip {
+    @apply bg-chip text-accent/90 py-1 px-2.5 rounded-full text-[11px] font-medium tracking-wide border border-border/70;
+  }
+  .lang-badge {
+    @apply bg-gradient-to-br from-accent to-accentAlt text-bg text-[11px] font-semibold py-0.5 px-2 rounded-full;
+  }
+  .page {
+    @apply max-w-6xl mx-auto py-8 sm:py-10 px-4 sm:px-6;
+  }
+  .page-narrow {
+    @apply max-w-md mx-auto py-10 px-4 sm:px-5;
+  }
+}
